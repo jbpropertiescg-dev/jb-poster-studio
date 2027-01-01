@@ -1482,6 +1482,152 @@
         };
       }
     })();
+        (function replaceNativeSelectWithElegantSheet() {
+      const css = document.createElement('style');
+      css.textContent = `
+        .elegant-select-trigger {
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 9px 12px;
+          border-radius: 10px;
+          background: #fafafa !important;
+          border: 1px solid #d4d4d8 !important;
+          color: #18181b !important;
+          font-size: 13px !important;
+          font-weight: 500 !important;
+          cursor: pointer;
+          text-align: left;
+        }
+        .elegant-select-trigger::after {
+          content: '▾';
+          font-size: 13px;
+          color: #71717a;
+          margin-left: 8px;
+        }
+        #elegantFontOverlay {
+          position: fixed;
+          inset: 0;
+          z-index: 99999;
+          background: rgba(24, 24, 27, 0.45);
+          backdrop-filter: blur(4px);
+          display: none;
+          align-items: flex-end;
+          justify-content: center;
+        }
+        #elegantFontOverlay.open {
+          display: flex;
+        }
+        #elegantFontSheet {
+          width: 100%;
+          max-width: 480px;
+          background: #ffffff;
+          border-radius: 22px 22px 0 0;
+          padding: 12px 16px 24px;
+          box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.14);
+          animation: efSlideUp 0.2s ease-out;
+        }
+        @keyframes efSlideUp {
+          from { transform: translateY(40px); opacity: 0.7; }
+          to { transform: translateY(0); opacity: 1; }
+        }
+        .ef-handle {
+          width: 38px;
+          height: 4px;
+          border-radius: 4px;
+          background: #d4d4d8;
+          margin: 0 auto 12px;
+        }
+        .ef-title {
+          font-size: 12px;
+          font-weight: 700;
+          color: #71717a;
+          letter-spacing: 0.8px;
+          text-transform: uppercase;
+          text-align: center;
+          margin-bottom: 12px;
+        }
+        .ef-item {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 12px 14px;
+          margin-bottom: 8px;
+          border-radius: 12px;
+          background: #f8f8f7;
+          border: 1px solid #e4e4e7;
+          color: #18181b;
+          font-size: 16px;
+          cursor: pointer;
+        }
+        .ef-item.selected {
+          background: #18181b;
+          border-color: #18181b;
+          color: #ffffff;
+        }
+        .ef-check {
+          font-size: 14px;
+          font-weight: 700;
+          opacity: 0;
+        }
+        .ef-item.selected .ef-check {
+          opacity: 1;
+        }
+      `;
+      document.head.appendChild(css);
+
+      const overlay = document.createElement('div');
+      overlay.id = 'elegantFontOverlay';
+      overlay.innerHTML = `
+        <div id="elegantFontSheet">
+          <div class="ef-handle"></div>
+          <div class="ef-title">Select Font Style</div>
+          <div id="efList"></div>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+
+      const list = overlay.querySelector('#efList');
+      const closeSheet = () => overlay.classList.remove('open');
+      overlay.addEventListener('click', e => { if (e.target === overlay) closeSheet(); });
+
+      document.querySelectorAll('select').forEach(sel => {
+        if (sel.dataset.elegantDone) return;
+        sel.dataset.elegantDone = '1';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'elegant-select-trigger';
+        const syncLabel = () => {
+          const opt = sel.options[sel.selectedIndex];
+          btn.textContent = opt ? opt.textContent : 'Select Font';
+        };
+        syncLabel();
+
+        sel.style.setProperty('display', 'none', 'important');
+        sel.parentNode.insertBefore(btn, sel);
+        sel.addEventListener('change', syncLabel);
+
+        btn.addEventListener('click', () => {
+          list.innerHTML = '';
+          Array.from(sel.options).forEach(opt => {
+            const item = document.createElement('div');
+            item.className = 'ef-item' + (sel.value === opt.value ? ' selected' : '');
+            if (opt.value) item.style.fontFamily = opt.value;
+            item.innerHTML = `<span>${opt.textContent}</span><span class="ef-check">✓</span>`;
+            item.addEventListener('click', () => {
+              sel.value = opt.value;
+              sel.dispatchEvent(new Event('change', { bubbles: true }));
+              syncLabel();
+              closeSheet();
+            });
+            list.appendChild(item);
+          });
+          overlay.classList.add('open');
+        });
+      });
+    })();
   </script>
 </body>
 </html>
