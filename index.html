@@ -879,24 +879,7 @@
       b.style.setProperty('padding', '0', 'important');
     })();
         (function polishPosterPro() {
-      // 1. Leaders ka white box hatakar gol gold-border frames
-      const leadersBox = document.getElementById('outLeaders');
-      if (leadersBox) {
-        leadersBox.style.setProperty('background', 'transparent', 'important');
-        leadersBox.style.setProperty('border', 'none', 'important');
-        leadersBox.style.setProperty('box-shadow', 'none', 'important');
-        leadersBox.style.setProperty('padding', '0', 'important');
-        leadersBox.style.setProperty('gap', '10px', 'important');
-        leadersBox.querySelectorAll('img').forEach(img => {
-          img.style.setProperty('border-radius', '50%', 'important');
-          img.style.setProperty('border', '3px solid rgba(250, 204, 21, 0.85)', 'important');
-          img.style.setProperty('box-shadow', '0 4px 14px rgba(0, 0, 0, 0.55)', 'important');
-          img.style.setProperty('object-fit', 'cover', 'important');
-          img.style.setProperty('object-position', 'top center', 'important');
-        });
-      }
-
-      // 2. Footer spacing tight karke Social Handles wapas frame mein lana
+      // 1. Footer spacing tight rakhna (Leaders ab pehle jaise square hi rahenge)
       const footer = document.querySelector('.poster-footer');
       if (footer) {
         footer.style.setProperty('height', 'auto', 'important');
@@ -911,12 +894,36 @@
         nameEl.style.setProperty('line-height', '1.2', 'important');
       }
       if (roleEl) {
-        roleEl.style.setProperty('margin', '0 0 6px 0', 'important');
+        roleEl.style.setProperty('margin', '0 0 8px 0', 'important');
         roleEl.style.setProperty('line-height', '1.25', 'important');
       }
       if (socials) {
         socials.style.setProperty('margin', '0', 'important');
+        socials.style.setProperty('display', 'inline-flex', 'important');
+        socials.style.setProperty('align-items', 'center', 'important');
+        socials.style.setProperty('gap', '8px', 'important');
       }
+
+      // 2. Social media icons ko crisp asli SVG logos mein badalna
+      const svgIcons = {
+        fb: '<svg width="16" height="16" viewBox="0 0 24 24" fill="#ffffff"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>',
+        ig: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>',
+        x:  '<svg width="14" height="14" viewBox="0 0 24 24" fill="#ffffff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+        wa: '<svg width="16" height="16" viewBox="0 0 24 24" fill="#ffffff"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.125c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406.016.578.016c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.141-.313.297-.141.594.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.359 2.422 1.5.297.141.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.281.094 1.75.828 2.047.984.297.156.5.234.578.359.078.125.078.734-.172 1.438z"/></svg>'
+      };
+
+      Object.keys(svgIcons).forEach(cls => {
+        const pill = document.querySelector('.poster-footer .pill.' + cls);
+        if (!pill) return;
+        pill.innerHTML = svgIcons[cls];
+        pill.style.setProperty('display', 'inline-flex', 'important');
+        pill.style.setProperty('align-items', 'center', 'important');
+        pill.style.setProperty('justify-content', 'center', 'important');
+        pill.style.setProperty('width', '28px', 'important');
+        pill.style.setProperty('height', '28px', 'important');
+        pill.style.setProperty('border-radius', '50%', 'important');
+        pill.style.setProperty('padding', '0', 'important');
+      });
 
       // 3. Extra golden divider line hatana
       document.querySelectorAll('.gold-rule').forEach(el => {
