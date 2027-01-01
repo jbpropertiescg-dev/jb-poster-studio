@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JB Poster Studio Pro</title>
+  <title>JB Poster Studio Pro — Editorial Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Noto+Sans+Devanagari:wght@600;700;900&family=Rozha+One&family=Tiro+Devanagari+Hindi&family=Yatra+One&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Noto+Sans+Devanagari:wght@500;700;900&family=Rozha+One&family=Tiro+Devanagari+Hindi&family=Yatra+One&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
   <style>
     :root {
-      --bg: #0b1020;
+      --bg: #090d16;
       --panel: #111827;
-      --panel-2: #1f2937;
-      --border: #374151;
-      --accent: #f59e0b;
-      --text: #f9fafb;
-      --muted: #9ca3af;
+      --panel-2: #1b2436;
+      --border: #2f3b52;
+      --gold: #e5be63;
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
     * { box-sizing: border-box; }
     body {
@@ -42,22 +42,25 @@
       border-radius: 12px;
       padding: 10px 14px;
     }
-    .topbar h1 { margin: 0; font-size: 16px; }
+    .topbar h1 { margin: 0; font-size: 16px; letter-spacing: 0.2px; }
     .badge {
       font-size: 11px;
-      background: #1d4ed8;
-      color: #fff;
-      padding: 4px 8px;
+      background: rgba(229, 190, 99, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(229, 190, 99, 0.35);
+      padding: 4px 9px;
       border-radius: 999px;
+      font-weight: 700;
     }
     .stage-wrap {
       width: 100%;
       aspect-ratio: 1 / 1;
       overflow: hidden;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: #000;
+      border-radius: 16px;
+      border: 1px solid rgba(229, 190, 99, 0.28);
+      background: #070a10;
       position: relative;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
     }
     #poster {
       width: 1080px;
@@ -69,26 +72,40 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    /* Layout Themes */
     #poster.layout-royal {
-      background: radial-gradient(circle at top, #5c3a00, #1c1205 70%);
-      color: #ffd700;
+      background: radial-gradient(circle at 22% 18%, #3b280d 0%, #14100b 58%, #090a0f 100%);
+      color: #f6df9b;
+      --accent-line: #d4af37;
+      --pill-bg: rgba(20, 16, 11, 0.72);
+      --pill-fg: #f6df9b;
     }
     #poster.layout-jayanti {
-      background: linear-gradient(180deg, #fff7ed 0%, #fde68a 55%, #f59e0b 100%);
-      color: #7c2d12;
+      background: linear-gradient(165deg, #fbf6ee 0%, #f1e3c6 58%, #e2c58d 100%);
+      color: #3a230b;
+      --accent-line: #b47b2b;
+      --pill-bg: rgba(255, 252, 245, 0.88);
+      --pill-fg: #3a230b;
     }
     #poster.layout-tricolor {
-      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 50%, #ecfdf5 100%);
-      color: #111827;
+      background: linear-gradient(180deg, #fffaf4 0%, #ffffff 50%, #f3faf5 100%);
+      color: #16202a;
+      --accent-line: #d97706;
+      --pill-bg: rgba(255, 255, 255, 0.9);
+      --pill-fg: #16202a;
     }
     #poster.layout-tribute {
-      background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
-      color: #0f172a;
+      background: linear-gradient(180deg, #eef2f6 0%, #cfd8e3 100%);
+      color: #1e293b;
+      --accent-line: #64748b;
+      --pill-bg: rgba(255, 255, 255, 0.86);
+      --pill-fg: #1e293b;
     }
     #poster.layout-cultural {
-      background: linear-gradient(135deg, #4c0519 0%, #881337 55%, #b45309 100%);
-      color: #fef08a;
+      background: linear-gradient(145deg, #2b0914 0%, #521325 56%, #7c3a12 100%);
+      color: #fae6b1;
+      --accent-line: #e5be63;
+      --pill-bg: rgba(28, 9, 15, 0.72);
+      --pill-fg: #fae6b1;
     }
     #bgImage {
       position: absolute;
@@ -97,21 +114,24 @@
       height: 100%;
       object-fit: cover;
       z-index: 0;
+      display: none;
     }
-    .overlay {
+    .scrim {
       position: absolute;
       inset: 0;
       z-index: 1;
       pointer-events: none;
     }
-    #poster.layout-tricolor .overlay,
-    #poster.layout-jayanti .overlay,
-    #poster.layout-tribute .overlay {
-      background: rgba(255, 255, 255, 0.28);
+    #poster.layout-royal .scrim,
+    #poster.layout-cultural .scrim {
+      background:
+        linear-gradient(180deg, rgba(9, 10, 15, 0.52) 0%, rgba(9, 10, 15, 0.28) 45%, rgba(9, 10, 15, 0.72) 100%),
+        radial-gradient(circle at center, transparent 42%, rgba(0, 0, 0, 0.45) 100%);
     }
-    #poster.layout-royal .overlay,
-    #poster.layout-cultural .overlay {
-      background: rgba(0, 0, 0, 0.32);
+    #poster.layout-jayanti .scrim,
+    #poster.layout-tricolor .scrim,
+    #poster.layout-tribute .scrim {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.26) 50%, rgba(255, 255, 255, 0.72) 100%);
     }
     .poster-top {
       position: relative;
@@ -119,114 +139,128 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      padding: 28px;
+      padding: 32px 36px 0;
     }
     #partyLogo {
-      width: 112px;
-      height: 112px;
+      width: 104px;
+      height: 104px;
       border-radius: 50%;
       object-fit: cover;
       background: #fff;
-      border: 4px solid #fff;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      display: none;
     }
-    /* Auto-Matching Leaders Frame */
     #outLeaders {
       display: flex;
-      gap: 10px;
-      padding: 10px;
-      border-radius: 16px;
-      border: 4px solid #f5c542;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 14px rgba(245, 197, 66, 0.4);
-      background: #fff;
+      gap: 8px;
+      padding: 7px;
+      border-radius: 14px;
+      border: 2px solid rgba(229, 190, 99, 0.88);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
     }
     #poster.layout-tricolor #outLeaders {
-      border: 4px solid transparent;
+      border: 2px solid transparent;
       background: linear-gradient(#fff, #fff) padding-box,
                   linear-gradient(135deg, #ff9933, #ffffff, #138808) border-box;
     }
     #poster.layout-tribute #outLeaders {
-      border: 4px solid #e2e8f0;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
     }
     #outLeaders img {
-      width: 132px;
-      height: 150px;
+      width: 118px;
+      height: 136px;
       object-fit: cover;
-      border-radius: 10px;
+      border-radius: 9px;
+      display: none;
     }
     .poster-mid {
       position: relative;
       z-index: 2;
-      text-align: center;
-      padding: 0 48px;
+      padding: 0 56px;
       margin-top: auto;
-      margin-bottom: 240px;
+      margin-bottom: 245px;
+      max-width: 700px;
+      text-align: left;
     }
     #outTop {
       display: inline-block;
-      font-size: 38px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+      opacity: 0.95;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     }
     #outMain {
       margin: 0;
-      font-size: 92px;
-      line-height: 1.15;
+      font-size: 86px;
+      line-height: 1.12;
       font-weight: 900;
-      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      letter-spacing: 0.5px;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.42);
+    }
+    .gold-rule {
+      width: 110px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--accent-line);
+      margin: 18px 0 16px;
+      opacity: 0.9;
     }
     #outBottom {
       display: inline-block;
-      margin-top: 18px;
-      padding: 10px 30px;
+      padding: 9px 26px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
-      color: #111827;
-      font-size: 36px;
+      background: var(--pill-bg);
+      color: var(--pill-fg);
+      font-size: 32px;
       font-weight: 700;
-      border: 3px solid #f59e0b;
+      border: 1.5px solid var(--accent-line);
+      backdrop-filter: blur(4px);
     }
-    /* User Photo Studio Face Glow */
     #outUser {
       position: absolute;
-      right: 26px;
-      bottom: 196px;
-      height: 430px;
+      right: 28px;
+      bottom: 182px;
+      height: 455px;
       width: auto;
-      max-width: 420px;
+      max-width: 410px;
       object-fit: contain;
       z-index: 3;
-      filter: brightness(1.08) contrast(1.06) saturate(1.08)
-              drop-shadow(0 0 10px rgba(255, 245, 210, 0.55))
-              drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+      display: none;
+      filter: brightness(1.04) contrast(1.05) saturate(1.04)
+              drop-shadow(0 0 6px rgba(255, 248, 225, 0.32))
+              drop-shadow(0 12px 24px rgba(0, 0, 0, 0.42));
     }
     .poster-footer {
       position: relative;
       z-index: 4;
-      background: #ffffff;
-      color: #111827;
-      border-top: 8px solid #f97316;
-      padding: 24px 36px;
+      background: #fcfcfd;
+      color: #0f172a;
+      border-top: 5px solid var(--accent-line);
+      padding: 22px 40px 24px;
     }
-    #outName { margin: 0; font-size: 54px; font-weight: 900; }
-    #outRole { margin: 4px 0 10px; font-size: 28px; color: #374151; font-weight: 700; }
-    .socials { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 700; }
+    #outName { margin: 0; font-size: 52px; font-weight: 900; line-height: 1.08; }
+    #outRole { margin: 5px 0 11px; font-size: 26px; color: #475569; font-weight: 700; }
+    .socials { display: flex; align-items: center; gap: 10px; font-size: 27px; font-weight: 700; color: #1e293b; }
     .pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       color: #fff;
-      font-size: 20px;
+      font-size: 18px;
+      opacity: 0.92;
     }
     .fb { background: #1877f2; }
-    .ig { background: #e1306c; }
-    .x  { background: #000000; }
-    .wa { background: #25d366; }
-
+    .ig { background: #d62976; }
+    .x  { background: #0f172a; }
+    .wa { background: #16a34a; }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -245,18 +279,19 @@
       padding: 9px 11px;
       font-size: 13px;
     }
-    input[type="text"] { flex: 1; min-width: 180px; }
+    input[type="text"] { flex: 1; min-width: 170px; }
     button { cursor: pointer; font-weight: 700; }
-    .btn-primary { background: #ea580c; border-color: #ea580c; color: #fff; }
+    .btn-primary { background: #d97706; border-color: #d97706; color: #fff; }
+    .btn-mode.active { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
     .btn-dl {
       width: 100%;
-      padding: 13px;
+      padding: 14px;
       font-size: 15px;
-      background: #16a34a;
-      border-color: #16a34a;
+      background: #15803d;
+      border-color: #15803d;
       color: #fff;
     }
-    .layout-btn.active { border-color: var(--accent); outline: 2px solid var(--accent); }
+    .layout-btn.active { border-color: var(--gold); outline: 2px solid var(--gold); }
     .muted { color: var(--muted); font-size: 12px; }
   </style>
 </head>
@@ -264,31 +299,28 @@
   <div class="app">
     <div class="topbar">
       <h1>JB Poster Studio Pro</h1>
-      <span class="badge">Flux AI • 5 Layouts</span>
+      <span class="badge">Editorial • Flux AI</span>
     </div>
 
     <div class="stage-wrap">
       <div id="poster" class="layout-royal">
-        <img id="bgImage" alt="" />
-        <div class="overlay"></div>
-
+        <img id="bgImage" alt="" crossorigin="anonymous" />
+        <div class="scrim"></div>
         <div class="poster-top">
-          <img id="partyLogo" alt="Logo" />
+          <img id="partyLogo" alt="Logo" crossorigin="anonymous" />
           <div id="outLeaders">
-            <img id="leader1" alt="Leader 1" />
-            <img id="leader2" alt="Leader 2" />
-            <img id="leader3" alt="Leader 3" />
+            <img id="leader1" alt="Leader 1" crossorigin="anonymous" />
+            <img id="leader2" alt="Leader 2" crossorigin="anonymous" />
+            <img id="leader3" alt="Leader 3" crossorigin="anonymous" />
           </div>
         </div>
-
         <div class="poster-mid">
           <div id="outTop">आप सभी को</div>
           <h1 id="outMain">मकर संक्रांति</h1>
+          <div class="gold-rule"></div>
           <div id="outBottom">की हार्दिक शुभकामनाएं</div>
         </div>
-
-        <img id="outUser" alt="" />
-
+        <img id="outUser" alt="" crossorigin="anonymous" />
         <div class="poster-footer">
           <p id="outName">जीतेश रतन बंजारे</p>
           <p id="outRole">कार्यकारिणी सदस्य - जिला कांग्रेस कमेटी भिलाई</p>
@@ -304,9 +336,19 @@
     </div>
 
     <div class="card">
-      <div class="muted">✨ 1-Click AI Design (Sirf scene likhein, text neeche set karein)</div>
+      <div class="muted">👤 Profile Mode (Apna Default safe rahega, Client Mode mein purani photo/naam leak nahi hoga)</div>
       <div class="row">
-        <input id="aiPrompt" type="text" placeholder="e.g. Happy Indian child flying kites, sunset sky" />
+        <button id="modeSelfBtn" type="button" class="btn-mode active" onclick="switchMode('self')">Apna Default</button>
+        <button id="modeClientBtn" type="button" class="btn-mode" onclick="switchMode('client')">Client Mode</button>
+        <button type="button" onclick="saveCurrentAsDefault()">Save as Default</button>
+      </div>
+      <div id="modeNote" class="muted">Active: Apna Default (localStorage)</div>
+    </div>
+
+    <div class="card">
+      <div class="muted">✨ 1-Click AI Scene (Tyohar ka naam nahi, sirf mood/lighting likhein)</div>
+      <div class="row">
+        <input id="aiPrompt" type="text" placeholder="e.g. warm editorial sunrise over Indian fields, soft bokeh, no text" />
         <button id="genBtn" class="btn-primary" type="button" onclick="generateAIDesign()">Generate</button>
       </div>
       <label class="muted">
@@ -328,38 +370,72 @@
       <input id="inMain" type="text" value="मकर संक्रांति" oninput="syncText()" placeholder="Main Heading" />
       <input id="inBottom" type="text" value="की हार्दिक शुभकामनाएं" oninput="syncText()" placeholder="Neeche ki Line" />
       <div class="row">
-        <label class="muted">User Cutout: <input type="file" accept="image/*" onchange="loadFile(event, 'outUser')" /></label>
+        <label class="muted">User Cutout: <input type="file" accept="image/*" onchange="loadUserCutout(event)" /></label>
         <label class="muted">Manual BG: <input type="file" accept="image/*" onchange="loadFile(event, 'bgImage')" /></label>
       </div>
       <div class="row">
-        <button type="button" onclick="clearImg('outUser')">Clear User Photo</button>
+        <button type="button" onclick="clearUserCutout()">Clear User Photo</button>
         <button type="button" onclick="clearImg('bgImage')">Clear Background</button>
       </div>
     </div>
+
+    <details class="card">
+      <summary style="cursor:pointer;font-weight:700;">⚙ Custom Branding / Kisi Aur Ke Naam Se Banayein</summary>
+      <input id="inName" type="text" value="जीतेश रतन बंजारे" oninput="syncBranding()" placeholder="Naam" />
+      <input id="inRole" type="text" value="कार्यकारिणी सदस्य - जिला कांग्रेस कमेटी भिलाई" oninput="syncBranding()" placeholder="Pad / Designation" />
+      <input id="inHandle" type="text" value="jeeteshbanjare7" oninput="syncBranding()" placeholder="Social Handle" />
+      <div class="row">
+        <label class="muted">Logo: <input type="file" accept="image/*" onchange="loadBrandAsset(event, 'partyLogo', 'logo')" /></label>
+        <label class="muted">Leader 1: <input type="file" accept="image/*" onchange="loadBrandAsset(event, 'leader1', 'l1')" /></label>
+      </div>
+      <div class="row">
+        <label class="muted">Leader 2: <input type="file" accept="image/*" onchange="loadBrandAsset(event, 'leader2', 'l2')" /></label>
+        <label class="muted">Leader 3: <input type="file" accept="image/*" onchange="loadBrandAsset(event, 'leader3', 'l3')" /></label>
+      </div>
+      <button type="button" onclick="clearClientSession()">Reset Client / Clear Assets</button>
+    </details>
 
     <div class="card">
       <div class="muted">🔤 Font Style & Heading Color</div>
       <div class="row">
         <select id="fontPicker" onchange="applyTextStyle()" style="flex:1;min-width:150px;">
-          <option value="">Default Font</option>
+          <option value="">Default Editorial</option>
           <option value="'Rozha One', serif">Royal Bold (Rozha)</option>
           <option value="'Yatra One', cursive">Festive Art (Yatra)</option>
           <option value="'Kalam', cursive">Stylish Hand (Kalam)</option>
           <option value="'Tiro Devanagari Hindi', serif">Classic Print (Tiro)</option>
           <option value="'Noto Sans Devanagari', sans-serif">Clean Modern (Noto)</option>
         </select>
-        <input type="color" id="colorPicker" value="#ffd700" onchange="applyTextStyle()" style="width:46px;height:38px;padding:2px;" />
+        <input type="color" id="colorPicker" value="#e5be63" style="width:46px;height:38px;padding:2px;" />
         <button type="button" onclick="resetTextStyle()">Reset</button>
       </div>
     </div>
 
-    <button id="dlBtn" class="btn-dl" type="button" onclick="downloadPoster()">⬇ Download HD Poster (1080×1080 JPG)</button>
+    <button id="dlBtn" class="btn-dl" type="button" onclick="downloadPoster()">⬇ Download HD Poster (1080×1080 PNG)</button>
   </div>
 
   <script>
     const WORKER_URL = "https://jb-poster-ai.jbpropertiescg.workers.dev";
+    const DEFAULT_KEY = "jb_default_profile_v1";
     const poster = document.getElementById("poster");
+
     let currentLayout = "royal";
+    let mode = "self";
+    let sessionUserCutout = "";
+
+    const fallbackDefault = {
+      name: "जीतेश रतन बंजारे",
+      role: "कार्यकारिणी सदस्य - जिला कांग्रेस कमेटी भिलाई",
+      handle: "jeeteshbanjare7",
+      logo: "", l1: "", l2: "", l3: "", user: ""
+    };
+
+    document.querySelectorAll("#poster img").forEach((img) => {
+      img.addEventListener("error", () => {
+        img.removeAttribute("src");
+        img.style.display = "none";
+      });
+    });
 
     function fitStage() {
       const wrap = poster.parentElement;
@@ -369,13 +445,144 @@
     window.addEventListener("resize", fitStage);
     fitStage();
 
+    function readDefaultProfile() {
+      try {
+        const raw = localStorage.getItem(DEFAULT_KEY);
+        return raw ? { ...fallbackDefault, ...JSON.parse(raw) } : { ...fallbackDefault };
+      } catch (_) {
+        return { ...fallbackDefault };
+      }
+    }
+
+    function writeDefaultProfile(profile) {
+      try { localStorage.setItem(DEFAULT_KEY, JSON.stringify(profile)); } catch (_) {}
+    }
+
+    function applyImg(id, dataUrl) {
+      const el = document.getElementById(id);
+      if (dataUrl) { el.src = dataUrl; el.style.display = "block"; }
+      else { el.removeAttribute("src"); el.style.display = "none"; }
+    }
+
+    function applyProfileToUI(p, userOverride) {
+      document.getElementById("inName").value = p.name || "";
+      document.getElementById("inRole").value = p.role || "";
+      document.getElementById("inHandle").value = p.handle || "";
+      document.getElementById("outName").textContent = p.name || "";
+      document.getElementById("outRole").textContent = p.role || "";
+      document.getElementById("outHandle").textContent = p.handle || "";
+      applyImg("partyLogo", p.logo || "");
+      applyImg("leader1", p.l1 || "");
+      applyImg("leader2", p.l2 || "");
+      applyImg("leader3", p.l3 || "");
+      applyImg("outUser", userOverride !== undefined ? userOverride : (p.user || ""));
+    }
+
+    function switchMode(nextMode, keepNote = false) {
+      mode = nextMode;
+      document.getElementById("modeSelfBtn").classList.toggle("active", mode === "self");
+      document.getElementById("modeClientBtn").classList.toggle("active", mode === "client");
+      sessionUserCutout = "";
+      if (mode === "self") {
+        applyProfileToUI(readDefaultProfile());
+        if (!keepNote) document.getElementById("modeNote").textContent = "Active: Apna Default (localStorage)";
+      } else {
+        applyProfileToUI({ name: "", role: "", handle: "", logo: "", l1: "", l2: "", l3: "", user: "" }, "");
+        if (!keepNote) document.getElementById("modeNote").textContent = "Active: Client Mode (Memory only — default safe)";
+      }
+    }
+
+    function saveCurrentAsDefault() {
+      const cur = readDefaultProfile();
+      const updated = {
+        name: document.getElementById("inName").value,
+        role: document.getElementById("inRole").value,
+        handle: document.getElementById("inHandle").value,
+        logo: document.getElementById("partyLogo").getAttribute("src") || cur.logo,
+        l1: document.getElementById("leader1").getAttribute("src") || cur.l1,
+        l2: document.getElementById("leader2").getAttribute("src") || cur.l2,
+        l3: document.getElementById("leader3").getAttribute("src") || cur.l3,
+        user: document.getElementById("outUser").getAttribute("src") || cur.user
+      };
+      writeDefaultProfile(updated);
+      switchMode("self", true);
+      document.getElementById("modeNote").textContent = "✅ Apna Default save ho gaya!";
+    }
+
+    function syncBranding() {
+      const name = document.getElementById("inName").value;
+      const role = document.getElementById("inRole").value;
+      const handle = document.getElementById("inHandle").value;
+      document.getElementById("outName").textContent = name;
+      document.getElementById("outRole").textContent = role;
+      document.getElementById("outHandle").textContent = handle;
+      if (mode === "self") {
+        writeDefaultProfile({ ...readDefaultProfile(), name, role, handle });
+      }
+    }
+
+    function loadBrandAsset(e, imgId, field) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        applyImg(imgId, reader.result);
+        if (mode === "self") {
+          writeDefaultProfile({ ...readDefaultProfile(), [field]: reader.result });
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function loadUserCutout(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        sessionUserCutout = reader.result;
+        applyImg("outUser", reader.result);
+        if (mode === "self") {
+          writeDefaultProfile({ ...readDefaultProfile(), user: reader.result });
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearUserCutout() {
+      sessionUserCutout = "";
+      applyImg("outUser", "");
+      if (mode === "self") {
+        writeDefaultProfile({ ...readDefaultProfile(), user: "" });
+      }
+    }
+
+    function loadFile(e, targetId) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => applyImg(targetId, reader.result);
+      reader.readAsDataURL(file);
+    }
+
+    function clearImg(targetId) { applyImg(targetId, ""); }
+
+    function clearClientSession() {
+      if (mode === "client") {
+        switchMode("client");
+      } else {
+        try { localStorage.removeItem(DEFAULT_KEY); } catch (_) {}
+        applyProfileToUI(fallbackDefault, "");
+      }
+    }
+
     function setLayout(name) {
       currentLayout = name;
       poster.className = `layout-${name}`;
       document.querySelectorAll(".layout-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.layout === name);
       });
-      applyTextStyle();
+      const picker = document.getElementById("fontPicker");
+      if (picker.value || picker.dataset.touched === "1") applyTextStyle();
     }
 
     function syncText() {
@@ -384,32 +591,12 @@
       document.getElementById("outBottom").textContent = document.getElementById("inBottom").value;
     }
 
-    function loadFile(e, targetId) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = document.getElementById(targetId);
-        img.src = reader.result;
-        img.style.display = "block";
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearImg(targetId) {
-      const img = document.getElementById(targetId);
-      img.removeAttribute("src");
-      img.style.display = "none";
-    }
-
     function applyTextStyle() {
-      const f = document.getElementById("fontPicker").value;
+      const picker = document.getElementById("fontPicker");
       const c = document.getElementById("colorPicker").value;
       const mainEl = document.getElementById("outMain");
-      mainEl.style.fontFamily = f || "";
-      if (f || document.getElementById("fontPicker").dataset.touched === "1") {
-        mainEl.style.color = c;
-      }
+      mainEl.style.fontFamily = picker.value || "";
+      if (picker.value || picker.dataset.touched === "1") mainEl.style.color = c;
     }
     document.getElementById("colorPicker").addEventListener("input", () => {
       document.getElementById("fontPicker").dataset.touched = "1";
@@ -431,9 +618,8 @@
       const genBtn = document.getElementById("genBtn");
       const status = document.getElementById("aiStatus");
       const generateText = document.getElementById("aiWishCheckbox").checked;
-
       genBtn.disabled = true;
-      status.textContent = "⏳ AI background ban raha hai...";
+      status.textContent = "⏳ AI scene ban raha hai...";
       try {
         const res = await fetch(WORKER_URL, {
           method: "POST",
@@ -442,19 +628,14 @@
         });
         const data = await res.json();
         if (!res.ok || data.error) throw new Error(data.error || "Worker error");
-
-        if (data.image) {
-          const bg = document.getElementById("bgImage");
-          bg.src = data.image;
-          bg.style.display = "block";
-        }
+        if (data.image) applyImg("bgImage", data.image);
         if (generateText) {
           if (data.topLine) document.getElementById("inTop").value = data.topLine;
           if (data.mainTitle) document.getElementById("inMain").value = data.mainTitle;
           if (data.bottomLine) document.getElementById("inBottom").value = data.bottomLine;
           syncText();
         }
-        status.textContent = "✅ Naya design ready!";
+        status.textContent = "✅ Editorial background ready!";
       } catch (err) {
         status.textContent = "❌ " + (err?.message || "Generate fail");
       } finally {
@@ -468,7 +649,6 @@
       btn.disabled = true;
       btn.textContent = "⏳ HD Poster Ban Raha Hai...";
       poster.style.transform = "scale(1)";
-
       const skipEmptyImgs = (node) => {
         if (node.tagName === "IMG") {
           const s = node.getAttribute("src");
@@ -476,17 +656,13 @@
         }
         return true;
       };
-
       try {
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
         let blob;
         try {
-          blob = await htmlToImage.toBlob(poster, {
-            width: 1080, height: 1080, pixelRatio: 1, filter: skipEmptyImgs
-          });
+          blob = await htmlToImage.toBlob(poster, { width: 1080, height: 1080, pixelRatio: 1, filter: skipEmptyImgs });
         } catch (_) {
-          blob = await htmlToImage.toBlob(poster, {
-            width: 1080, height: 1080, pixelRatio: 1, skipFonts: true, filter: skipEmptyImgs
-          });
+          blob = await htmlToImage.toBlob(poster, { width: 1080, height: 1080, pixelRatio: 1, skipFonts: true, filter: skipEmptyImgs });
         }
         if (!blob) throw new Error("Image generate nahi ho payi");
         const url = URL.createObjectURL(blob);
@@ -502,9 +678,11 @@
       } finally {
         poster.style.transform = prev;
         btn.disabled = false;
-        btn.textContent = "⬇ Download HD Poster (1080×1080 JPG)";
+        btn.textContent = "⬇ Download HD Poster (1080×1080 PNG)";
       }
     }
+
+    applyProfileToUI(readDefaultProfile());
   </script>
 </body>
 </html>
