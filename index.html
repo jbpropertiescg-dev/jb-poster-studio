@@ -506,25 +506,40 @@
       setElSrc('outLeaders', 'assets/leaders.png');
     }
 
-    async function downloadPoster() {
+        async function downloadPoster() {
       const btn = document.getElementById('dlBtn');
       const prev = poster.style.transform;
+      btn.disabled = true;
       btn.textContent = "⏳ HD Poster Ban Raha Hai...";
       poster.style.transform = 'scale(1)';
       try {
-        const dataUrl = await htmlToImage.toJpeg(poster, {
-          width: 1080, height: 1080, quality: 0.92, pixelRatio: 1
-        });
+        let blob;
+        try {
+          blob = await htmlToImage.toBlob(poster, {
+            width: 1080, height: 1080, pixelRatio: 1, cacheBust: true
+          });
+        } catch (e) {
+          blob = await htmlToImage.toBlob(poster, {
+            width: 1080, height: 1080, pixelRatio: 1, skipFonts: true
+          });
+        }
+        if (!blob) throw new Error("Image generate nahi ho payi");
+        const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.download
- = `JB_Poster_${Date.now()}.jpg`;
-        a.href = dataUrl;
+        a.href = url;
+        a.download = `JB_Poster_${Date.now()}.png`;
+        document.body.appendChild(a);
         a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      } catch (err) {
+        alert("Download Error: " + err.message);
       } finally {
         poster.style.transform = prev;
+        btn.disabled = false;
         btn.textContent = "⬇ Download HD Poster (1080×1080 JPG)";
       }
-    }
+        }
 
     refreshProfileList();
   </script>
