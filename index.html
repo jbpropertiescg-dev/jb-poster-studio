@@ -878,6 +878,51 @@
       b.style.setProperty('box-shadow', 'none', 'important');
       b.style.setProperty('padding', '0', 'important');
     })();
+        (function polishPosterPro() {
+      // 1. Leaders ka white box hatakar gol gold-border frames
+      const leadersBox = document.getElementById('outLeaders');
+      if (leadersBox) {
+        leadersBox.style.setProperty('background', 'transparent', 'important');
+        leadersBox.style.setProperty('border', 'none', 'important');
+        leadersBox.style.setProperty('box-shadow', 'none', 'important');
+        leadersBox.style.setProperty('padding', '0', 'important');
+        leadersBox.style.setProperty('gap', '10px', 'important');
+        leadersBox.querySelectorAll('img').forEach(img => {
+          img.style.setProperty('border-radius', '50%', 'important');
+          img.style.setProperty('border', '3px solid rgba(250, 204, 21, 0.85)', 'important');
+          img.style.setProperty('box-shadow', '0 4px 14px rgba(0, 0, 0, 0.55)', 'important');
+          img.style.setProperty('object-fit', 'cover', 'important');
+          img.style.setProperty('object-position', 'top center', 'important');
+        });
+      }
+
+      // 2. Footer spacing tight karke Social Handles wapas frame mein lana
+      const footer = document.querySelector('.poster-footer');
+      if (footer) {
+        footer.style.setProperty('height', 'auto', 'important');
+        footer.style.setProperty('bottom', '0', 'important');
+        footer.style.setProperty('padding-bottom', '18px', 'important');
+      }
+      const nameEl = document.getElementById('outName');
+      const roleEl = document.getElementById('outRole');
+      const socials = document.querySelector('.poster-footer .socials');
+      if (nameEl) {
+        nameEl.style.setProperty('margin', '0 0 2px 0', 'important');
+        nameEl.style.setProperty('line-height', '1.2', 'important');
+      }
+      if (roleEl) {
+        roleEl.style.setProperty('margin', '0 0 6px 0', 'important');
+        roleEl.style.setProperty('line-height', '1.25', 'important');
+      }
+      if (socials) {
+        socials.style.setProperty('margin', '0', 'important');
+      }
+
+      // 3. Extra golden divider line hatana
+      document.querySelectorAll('.gold-rule').forEach(el => {
+        el.style.setProperty('display', 'none', 'important');
+      });
+    })();
   </script>
 </body>
 </html>
