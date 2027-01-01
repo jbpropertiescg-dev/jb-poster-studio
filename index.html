@@ -1274,8 +1274,7 @@
               `;
       document.head.appendChild(style);
     })();
-    (function applyUltraProTheme() {
-      // Duplicate purane 'Naam, Pad & Handle' box ko auto-clean karna
+        (function applyElegantTheme() {
       document.querySelectorAll('.card').forEach(c => {
         if (c.textContent.includes('Naam, Pad & Handle') && !c.querySelector('#btnResetFooterStyle')) {
           c.remove();
@@ -1289,42 +1288,49 @@
       style.id = 'ultraProThemeCSS';
       style.textContent = `
         body {
-          background: #09090b !important;
-          color: #f4f4f5 !important;
+          background: #f5f5f3 !important;
+          color: #18181b !important;
           -webkit-font-smoothing: antialiased;
         }
         .card, details.card {
-          background: #12141a !important;
-          border: 1px solid rgba(255, 255, 255, 0.08) !important;
-          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55) !important;
+          background: #ffffff !important;
+          border: 1px solid #e4e4e7 !important;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04) !important;
           border-radius: 16px !important;
+          color: #18181b !important;
+        }
+        .card div, .card span, .card label, summary {
+          color: #27272a !important;
+        }
+        .muted, label.muted {
+          color: #52525b !important;
         }
         input[type="text"], select {
-          background: #09090b !important;
-          border: 1px solid rgba(255, 255, 255, 0.12) !important;
+          background: #fafafa !important;
+          border: 1px solid #d4d4d8 !important;
           border-radius: 10px !important;
-          color: #f4f4f5 !important;
+          color: #18181b !important;
         }
         input[type="text"]:focus, select:focus {
           outline: none !important;
-          border-color: #d4af37 !important;
-          box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2) !important;
+          border-color: #18181b !important;
+          box-shadow: 0 0 0 2px rgba(24, 24, 27, 0.08) !important;
         }
         input[type="file"] {
           width: 100% !important;
           box-sizing: border-box !important;
-          background: #09090b !important;
-          border: 1px dashed rgba(255, 255, 255, 0.16) !important;
+          background: #fafafa !important;
+          border: 1px dashed #d4d4d8 !important;
           border-radius: 10px !important;
           padding: 6px 8px !important;
-          color: #a1a1aa !important;
+          color: #52525b !important;
           font-size: 12px !important;
           margin-top: 4px !important;
         }
         input[type="file"]::file-selector-button {
-          background: #1e2028 !important;
-          color: #f4f4f5 !important;
-          border: 1px solid rgba(255, 255, 255, 0.12) !important;
+          background: #18181b !important;
+          color: #ffffff !important;
+          border: none !important;
           border-radius: 7px !important;
           padding: 6px 12px !important;
           margin-right: 10px !important;
@@ -1338,48 +1344,66 @@
           flex: 1 1 100% !important;
           font-size: 12px !important;
           font-weight: 600 !important;
-          color: #a1a1aa !important;
           gap: 2px !important;
         }
         button {
-          background: #1b1d24 !important;
-          color: #f4f4f5 !important;
-          border: 1px solid rgba(255, 255, 255, 0.1) !important;
+          background: #f4f4f5 !important;
+          color: #18181b !important;
+          border: 1px solid #e4e4e7 !important;
           border-radius: 10px !important;
           font-weight: 600 !important;
-          letter-spacing: 0.2px !important;
-          transition: transform 0.12s ease, border-color 0.2s ease !important;
+          transition: transform 0.12s ease, background 0.2s ease !important;
         }
         button:active {
           transform: scale(0.97) !important;
         }
-        /* Single Champagne Gold Accent for Active & Primary Actions */
+        /* Elegant Charcoal Accent for Active & Primary Actions */
         .layout-btn.active,
         button.active,
         button[onclick*="generate"],
         #btnGenerate {
-          background: linear-gradient(135deg, #d4af37 0%, #b5922b 100%) !important;
-          color: #09090b !important;
-          border-color: #e5c158 !important;
-          box-shadow: 0 4px 16px rgba(212, 175, 55, 0.28) !important;
-          font-weight: 700 !important;
+          background: #18181b !important;
+          color: #ffffff !important;
+          border-color: #18181b !important;
+          box-shadow: 0 4px 12px rgba(24, 24, 27, 0.15) !important;
         }
         input[type="checkbox"] {
-          accent-color: #d4af37 !important;
+          accent-color: #18181b !important;
           width: 16px !important;
           height: 16px !important;
         }
-        /* Luxury Download CTA */
+        /* Clean Editorial Download Button */
         button[onclick*="download"], #btnDownload, .download-btn {
-          background: linear-gradient(135deg, #e5c158 0%, #c89f2d 100%) !important;
-          color: #09090b !important;
+          background: #18181b !important;
+          color: #ffffff !important;
           border: none !important;
-          box-shadow: 0 8px 24px rgba(212, 175, 55, 0.32) !important;
+          box-shadow: 0 6px 20px rgba(24, 24, 27, 0.18) !important;
           padding: 14px 18px !important;
           font-size: 15px !important;
-          font-weight: 800 !important;
+          font-weight: 700 !important;
           letter-spacing: 0.3px !important;
         }
+        /* Clean Light Font Bottom Sheet */
+        #luxuryFontSheet {
+          background: #ffffff !important;
+          border-top: 1px solid #e4e4e7 !important;
+          box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.12) !important;
+        }
+        .lf-handle { background: #d4d4d8 !important; }
+        .lf-title { color: #52525b !important; }
+        .lf-item {
+          background: #fafafa !important;
+          border: 1px solid #e4e4e7 !important;
+          color: #18181b !important;
+        }
+        .lf-item.selected {
+          background: #18181b !important;
+          border-color: #18181b !important;
+          color: #ffffff !important;
+        }
+        .lf-dot { border-color: #a1a1aa !important; }
+        .lf-item.selected .lf-dot { border-color: #ffffff !important; }
+        .lf-item.selected .lf-dot::after { background: #ffffff !important; }
       `;
       document.head.appendChild(style);
     })();
