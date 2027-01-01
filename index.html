@@ -444,6 +444,7 @@
         <button type="button" onclick="clearUserCutout()">Clear User Photo</button>
         <button type="button" onclick="clearImg('bgImage')">Clear Background</button>
         <button type="button" id="btnTogglePatti" onclick="toggleFooterPatti()">White Patti: OFF</button>
+        <button type="button" id="btnToggleAlign" onclick="toggleMatterAlign()">Text: Left</button>
       </div>
     </div>
 
@@ -785,6 +786,40 @@
     }
 
     applyFooterPatti();
+        let isMatterCenter = false;
+
+    function toggleMatterAlign() {
+      const mid = document.querySelector('.poster-mid');
+      const rule = document.querySelector('.gold-rule');
+      const btn = document.getElementById('btnToggleAlign');
+      if (!mid) return;
+
+      isMatterCenter = !isMatterCenter;
+
+      if (isMatterCenter) {
+        mid.style.setProperty('left', '0', 'important');
+        mid.style.setProperty('right', '0', 'important');
+        mid.style.setProperty('width', '100%', 'important');
+        mid.style.setProperty('max-width', '100%', 'important');
+        mid.style.setProperty('padding-left', '40px', 'important');
+        mid.style.setProperty('padding-right', '40px', 'important');
+        mid.style.setProperty('box-sizing', 'border-box', 'important');
+        mid.style.setProperty('text-align', 'center', 'important');
+        mid.style.setProperty('align-items', 'center', 'important');
+        if (rule) {
+          rule.style.setProperty('margin-left', 'auto', 'important');
+          rule.style.setProperty('margin-right', 'auto', 'important');
+        }
+      } else {
+        ['left', 'right', 'width', 'max-width', 'padding-left', 'padding-right', 'box-sizing', 'text-align', 'align-items'].forEach(p => mid.style.removeProperty(p));
+        if (rule) {
+          rule.style.removeProperty('margin-left');
+          rule.style.removeProperty('margin-right');
+        }
+      }
+
+      if (btn) btn.textContent = isMatterCenter ? 'Text: Center' : 'Text: Left';
+    }
   </script>
 </body>
 </html>
