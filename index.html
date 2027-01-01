@@ -1044,6 +1044,161 @@
         if (handleEl) handleEl.style.setProperty('color', this.value, 'important');
       });
     })();
+        (function addSubTextColorControl() {
+      const cards = Array.from(document.querySelectorAll('.card, div'));
+      const fontCard = cards.find(el => el.textContent && el.textContent.includes('Font Style & Heading Color') && el.querySelector('select'));
+      if (!fontCard || document.getElementById('colSubText')) return;
+
+      const resetBtn = Array.from(fontCard.querySelectorAll('button')).find(b => b.textContent.trim().toLowerCase() === 'reset');
+      const wrap = document.createElement('label');
+      wrap.style.cssText = 'font-size:12px;color:#cbd5e1;display:inline-flex;align-items:center;gap:4px;margin:0 4px;cursor:pointer;';
+      wrap.innerHTML = 'Sub <input type="color" id="colSubText" value="#f3e5c8" title="Upar & Neeche Line Color" style="width:36px;height:36px;padding:2px;border-radius:8px;border:1px solid #475569;background:#1e293b;cursor:pointer;">';
+
+      if (resetBtn && resetBtn.parentNode) {
+        resetBtn.parentNode.insertBefore(wrap, resetBtn);
+      } else {
+        fontCard.appendChild(wrap);
+      }
+
+      const topEl = document.getElementById('outTop');
+      const bottomEl = document.getElementById('outBottom');
+      const picker = document.getElementById('colSubText');
+
+      picker.addEventListener('input', function () {
+        if (topEl) topEl.style.setProperty('color', this.value, 'important');
+        if (bottomEl) bottomEl.style.setProperty('color', this.value, 'important');
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          if (topEl) topEl.style.removeProperty('color');
+          if (bottomEl) bottomEl.style.removeProperty('color');
+          picker.value = '#f3e5c8';
+        });
+      }
+    })();
+        (function setupProTypographyAndLayout() {
+      // 1. Custom Branding ke input boxes ko full-width (100%) karna
+      ['inName', 'inRole', 'inHandle'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.setProperty('width', '100%', 'important');
+          el.style.setProperty('box-sizing', 'border-box', 'important');
+        }
+      });
+
+      // 2. Font Style & Heading Color card mein 'Sub' color picker add karna
+      const cards = Array.from(document.querySelectorAll('.card, div'));
+      const fontCard = cards.find(el => el.textContent && el.textContent.includes('Font Style & Heading Color') && el.querySelector('select'));
+      if (fontCard && !document.getElementById('colSubText')) {
+        const resetBtn = Array.from(fontCard.querySelectorAll('button')).find(b => b.textContent.trim().toLowerCase() === 'reset');
+        const wrap = document.createElement('label');
+        wrap.style.cssText = 'font-size:12px;color:#cbd5e1;display:inline-flex;align-items:center;gap:4px;margin:0 4px;cursor:pointer;';
+        wrap.innerHTML = 'Sub <input type="color" id="colSubText" value="#f3e5c8" title="Upar & Neeche Line Color" style="width:36px;height:36px;padding:2px;border-radius:8px;border:1px solid #475569;background:#1e293b;cursor:pointer;">';
+
+        if (resetBtn && resetBtn.parentNode) {
+          resetBtn.parentNode.insertBefore(wrap, resetBtn);
+        } else {
+          fontCard.appendChild(wrap);
+        }
+
+        const topEl = document.getElementById('outTop');
+        const bottomEl = document.getElementById('outBottom');
+        const picker = document.getElementById('colSubText');
+
+        picker.addEventListener('input', function () {
+          if (topEl) topEl.style.setProperty('color', this.value, 'important');
+          if (bottomEl) bottomEl.style.setProperty('color', this.value, 'important');
+        });
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            if (topEl) topEl.style.removeProperty('color');
+            if (bottomEl) bottomEl.style.removeProperty('color');
+            picker.value = '#f3e5c8';
+          });
+        }
+      }
+
+      // 3. Naam, Pad & Handle — Clean 2-Row Layout + Hindi Fonts + Reset
+      const dlBtn = document.querySelector('button[onclick*="download"], #btnDownload, .download-btn');
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.style.cssText = 'margin-top:10px;padding:12px;border-radius:12px;background:#0f172a;border:1px solid #334155;';
+      card.innerHTML = `
+        <div style="font-size:13px;font-weight:700;color:#e2e8f0;margin-bottom:10px;">✍️ Naam, Pad & Handle — Font aur Color</div>
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+          <select id="footerFontSelect" style="flex:1;padding:8px 10px;border-radius:8px;background:#1e293b;color:#f8fafc;border:1px solid #475569;font-size:13px;">
+            <option value="">Default Editorial</option>
+            <option value="'Rozha One', serif">Royal Bold (Rozha)</option>
+            <option value="'Yatra One', cursive">Festive Art (Yatra)</option>
+            <option value="'Kalam', cursive">Stylish Hand (Kalam)</option>
+            <option value="'Tiro Devanagari Hindi', serif">Classic Print (Tiro)</option>
+            <option value="'Noto Sans Devanagari', sans-serif">Clean Modern (Noto)</option>
+          </select>
+          <button type="button" id="btnResetFooterStyle" style="padding:8px 14px;border-radius:8px;background:#1e293b;color:#f8fafc;border:1px solid #475569;font-size:13px;font-weight:600;cursor:pointer;">Reset</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+          <label style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:8px;background:#1e293b;border:1px solid #334155;font-size:12px;color:#cbd5e1;cursor:pointer;">
+            <span>Naam</span>
+            <input type="color" id="colName" value="#facc15" style="width:32px;height:28px;padding:2px;border-radius:6px;border:1px solid #475569;background:#0f172a;cursor:pointer;">
+          </label>
+          <label style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:8px;background:#1e293b;border:1px solid #334155;font-size:12px;color:#cbd5e1;cursor:pointer;">
+            <span>Pad</span>
+            <input type="color" id="colRole" value="#f8fafc" style="width:32px;height:28px;padding:2px;border-radius:6px;border:1px solid #475569;background:#0f172a;cursor:pointer;">
+          </label>
+          <label style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:8px;background:#1e293b;border:1px solid #334155;font-size:12px;color:#cbd5e1;cursor:pointer;">
+            <span>Handle</span>
+            <input type="color" id="colHandle" value="#f8fafc" style="width:32px;height:28px;padding:2px;border-radius:6px;border:1px solid #475569;background:#0f172a;cursor:pointer;">
+          </label>
+        </div>
+      `;
+
+      if (dlBtn && dlBtn.parentNode) {
+        dlBtn.parentNode.insertBefore(card, dlBtn);
+      } else {
+        document.body.appendChild(card);
+      }
+
+      const nameEl = document.getElementById('outName');
+      const roleEl = document.getElementById('outRole');
+      const handleEl = document.getElementById('outHandle');
+      const fontSel = document.getElementById('footerFontSelect');
+      const colName = document.getElementById('colName');
+      const colRole = document.getElementById('colRole');
+      const colHandle = document.getElementById('colHandle');
+
+      fontSel.addEventListener('change', function () {
+        const f = this.value;
+        [nameEl, roleEl, handleEl].forEach(el => {
+          if (!el) return;
+          if (f) el.style.setProperty('font-family', f, 'important');
+          else el.style.removeProperty('font-family');
+        });
+      });
+
+      colName.addEventListener('input', function () {
+        if (nameEl) nameEl.style.setProperty('color', this.value, 'important');
+      });
+      colRole.addEventListener('input', function () {
+        if (roleEl) roleEl.style.setProperty('color', this.value, 'important');
+      });
+      colHandle.addEventListener('input', function () {
+        if (handleEl) handleEl.style.setProperty('color', this.value, 'important');
+      });
+
+      document.getElementById('btnResetFooterStyle').addEventListener('click', function () {
+        fontSel.value = '';
+        [nameEl, roleEl, handleEl].forEach(el => {
+          if (el) el.style.removeProperty('font-family');
+        });
+        if (typeof applyFooterPatti === 'function') applyFooterPatti();
+        if (handleEl) handleEl.style.setProperty('color', '#f8fafc', 'important');
+        colName.value = '#facc15';
+        colRole.value = '#f8fafc';
+        colHandle.value = '#f8fafc';
+      });
+    })();
   </script>
 </body>
 </html>
