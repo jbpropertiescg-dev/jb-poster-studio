@@ -1199,6 +1199,101 @@
         colHandle.value = '#f8fafc';
       });
     })();
+        (function applyUltraProTheme() {
+      const style = document.createElement('style');
+      style.id = 'ultraProThemeCSS';
+      style.textContent = `
+        body {
+          background: radial-gradient(circle at top, #111827 0%, #050811 65%) !important;
+          color: #f1f5f9 !important;
+          -webkit-font-smoothing: antialiased;
+        }
+        .card, details.card {
+          background: linear-gradient(180deg, rgba(20, 29, 47, 0.88) 0%, rgba(11, 17, 30, 0.94) 100%) !important;
+          border: 1px solid rgba(255, 255, 255, 0.08) !important;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+          border-radius: 16px !important;
+          backdrop-filter: blur(12px);
+        }
+        input[type="text"], select {
+          background: rgba(9, 14, 26, 0.85) !important;
+          border: 1px solid rgba(148, 163, 184, 0.2) !important;
+          border-radius: 10px !important;
+          color: #f8fafc !important;
+          transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input[type="text"]:focus, select:focus {
+          outline: none !important;
+          border-color: rgba(245, 158, 11, 0.7) !important;
+          box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15) !important;
+        }
+        input[type="file"] {
+          width: 100% !important;
+          box-sizing: border-box !important;
+          background: rgba(9, 14, 26, 0.75) !important;
+          border: 1px dashed rgba(148, 163, 184, 0.28) !important;
+          border-radius: 10px !important;
+          padding: 6px 8px !important;
+          color: #94a3b8 !important;
+          font-size: 12px !important;
+          margin-top: 4px !important;
+        }
+        input[type="file"]::file-selector-button {
+          background: linear-gradient(135deg, #1e293b, #334155) !important;
+          color: #f8fafc !important;
+          border: 1px solid rgba(255, 255, 255, 0.14) !important;
+          border-radius: 7px !important;
+          padding: 6px 12px !important;
+          margin-right: 10px !important;
+          font-weight: 600 !important;
+          font-size: 12px !important;
+          cursor: pointer !important;
+        }
+        label.muted {
+          display: flex !important;
+          flex-direction: column !important;
+          flex: 1 1 100% !important;
+          font-size: 12px !important;
+          font-weight: 600 !important;
+          color: #94a3b8 !important;
+          gap: 2px !important;
+        }
+        button {
+          border-radius: 10px !important;
+          font-weight: 600 !important;
+          letter-spacing: 0.2px !important;
+          transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease !important;
+        }
+        button:active {
+          transform: scale(0.97) !important;
+        }
+        .layout-btn {
+          background: rgba(30, 41, 59, 0.7) !important;
+          border: 1px solid rgba(148, 163, 184, 0.18) !important;
+        }
+        .layout-btn.active {
+          background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(217, 119, 6, 0.12)) !important;
+          border-color: #f59e0b !important;
+          color: #fde68a !important;
+          box-shadow: 0 0 14px rgba(245, 158, 11, 0.22) !important;
+        }
+        input[type="checkbox"] {
+          accent-color: #f59e0b !important;
+          width: 16px !important;
+          height: 16px !important;
+        }
+        button[onclick*="download"], #btnDownload, .download-btn {
+          background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+          border: 1px solid rgba(255, 255, 255, 0.18) !important;
+          box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35) !important;
+          padding: 14px 18px !important;
+          font-size: 15px !important;
+          font-weight: 700 !important;
+          letter-spacing: 0.3px !important;
+        }
+      `;
+      document.head.appendChild(style);
+    })();
   </script>
 </body>
 </html>
