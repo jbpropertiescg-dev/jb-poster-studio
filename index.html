@@ -305,7 +305,37 @@
       z-index: 25;
       pointer-events: none;
       filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
-        }
+              /* Default: Soft Dark Gradient Footer (Bina Patti) */
+    #poster .poster-footer,
+    #poster .footer {
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.90) 0%, rgba(0, 0, 0, 0.62) 68%, rgba(0, 0, 0, 0) 100%) !important;
+      border-top: none !important;
+      box-shadow: none !important;
+      padding-top: 28px !important;
+    }
+    #poster .poster-footer *,
+    #poster .footer * {
+      color: #f8fafc !important;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+    }
+    #poster #outName {
+      color: #facc15 !important;
+    }
+
+    /* Jab White Patti ON ho */
+    #poster.white-patti .poster-footer,
+    #poster.white-patti .footer {
+      background: #ffffff !important;
+      padding-top: 14px !important;
+    }
+    #poster.white-patti .poster-footer *,
+    #poster.white-patti .footer * {
+      color: #111827 !important;
+      text-shadow: none !important;
+    }
+    #poster.white-patti #outName {
+      color: #111827 !important;
+                                          }
   </style>
 </head>
 <body>
@@ -389,6 +419,7 @@
       <div class="row">
         <button type="button" onclick="clearUserCutout()">Clear User Photo</button>
         <button type="button" onclick="clearImg('bgImage')">Clear Background</button>
+        <button type="button" id="btnTogglePatti" onclick="toggleFooterPatti()">White Patti: OFF</button>
       </div>
     </div>
 
@@ -696,6 +727,12 @@
     }
 
     applyProfileToUI(readDefaultProfile());
+        function toggleFooterPatti() {
+      const poster = document.getElementById('poster');
+      const btn = document.getElementById('btnTogglePatti');
+      const isWhite = poster.classList.toggle('white-patti');
+      btn.textContent = isWhite ? 'White Patti: ON' : 'White Patti: OFF';
+        }
   </script>
 </body>
 </html>
