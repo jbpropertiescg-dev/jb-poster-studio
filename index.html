@@ -1407,6 +1407,81 @@
       `;
       document.head.appendChild(style);
     })();
+        (function fixFooterColorsAndHeader() {
+      // 1. Header aur Naam/Pad/Handle labels ko light theme mein saaf dikhana
+      const fixCss = document.createElement('style');
+      fixCss.textContent = `
+        header, .topbar, .studio-header {
+          background: #ffffff !important;
+          border: 1px solid #e4e4e7 !important;
+          color: #18181b !important;
+        }
+        header *, .topbar *, .studio-header * {
+          color: #18181b !important;
+        }
+        label:has(#colName), label:has(#colRole), label:has(#colHandle) {
+          background: #fafafa !important;
+          border: 1px solid #d4d4d8 !important;
+          color: #18181b !important;
+        }
+        #colName, #colRole, #colHandle {
+          background: #ffffff !important;
+          border: 1px solid #d4d4d8 !important;
+        }
+      `;
+      document.head.appendChild(fixCss);
+
+      // 2. Naam, Pad, Handle ke color pickers aur font ko dobara connect karna
+      const nameEl = document.getElementById('outName');
+      const roleEl = document.getElementById('outRole');
+      const handleEl = document.getElementById('outHandle');
+      const colName = document.getElementById('colName');
+      const colRole = document.getElementById('colRole');
+      const colHandle = document.getElementById('colHandle');
+      const fontSel = document.getElementById('footerFontSelect');
+      const resetBtn = document.getElementById('btnResetFooterStyle');
+
+      if (colName) {
+        colName.oninput = function () {
+          if (nameEl) nameEl.style.setProperty('color', this.value, 'important');
+        };
+      }
+      if (colRole) {
+        colRole.oninput = function () {
+          if (roleEl) roleEl.style.setProperty('color', this.value, 'important');
+        };
+      }
+      if (colHandle) {
+        colHandle.oninput = function () {
+          if (handleEl) handleEl.style.setProperty('color', this.value, 'important');
+        };
+      }
+      if (fontSel) {
+        fontSel.onchange = function () {
+          const f = this.value;
+          [nameEl, roleEl, handleEl].forEach(el => {
+            if (!el) return;
+            if (f) el.style.setProperty('font-family', f, 'important');
+            else el.style.removeProperty('font-family');
+          });
+        };
+      }
+      if (resetBtn) {
+        resetBtn.onclick = function () {
+          if (fontSel) fontSel.value = '';
+          [nameEl, roleEl, handleEl].forEach(el => {
+            if (el) el.style.removeProperty('font-family');
+          });
+          if (typeof applyFooterPatti === 'function') applyFooterPatti();
+          if (nameEl) nameEl.style.setProperty('color', '#facc15', 'important');
+          if (roleEl) roleEl.style.setProperty('color', '#f8fafc', 'important');
+          if (handleEl) handleEl.style.setProperty('color', '#f8fafc', 'important');
+          if (colName) colName.value = '#facc15';
+          if (colRole) colRole.value = '#f8fafc';
+          if (colHandle) colHandle.value = '#f8fafc';
+        };
+      }
+    })();
   </script>
 </body>
 </html>
