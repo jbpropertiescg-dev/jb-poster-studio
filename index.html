@@ -506,21 +506,28 @@
       setElSrc('outLeaders', 'assets/leaders.png');
     }
 
-        async function downloadPoster() {
+            async function downloadPoster() {
       const btn = document.getElementById('dlBtn');
       const prev = poster.style.transform;
       btn.disabled = true;
       btn.textContent = "⏳ HD Poster Ban Raha Hai...";
       poster.style.transform = 'scale(1)';
+      const skipEmptyImgs = (node) => {
+        if (node.tagName === 'IMG') {
+          const s = node.getAttribute('src');
+          if (!s || !s.trim() || node.style.display === 'none' || node.naturalWidth === 0) return false;
+        }
+        return true;
+      };
       try {
         let blob;
         try {
           blob = await htmlToImage.toBlob(poster, {
-            width: 1080, height: 1080, pixelRatio: 1, cacheBust: true
+            width: 1080, height: 1080, pixelRatio: 1, filter: skipEmptyImgs
           });
         } catch (e) {
           blob = await htmlToImage.toBlob(poster, {
-            width: 1080, height: 1080, pixelRatio: 1, skipFonts: true
+            width: 1080, height: 1080, pixelRatio: 1, skipFonts: true, filter: skipEmptyImgs
           });
         }
         if (!blob) throw new Error("Image generate nahi ho payi");
@@ -533,13 +540,13 @@
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 5000);
       } catch (err) {
-        alert("Download Error: " + err.message);
+        alert("Download Error: " + (err?.message || err?.type || err));
       } finally {
         poster.style.transform = prev;
         btn.disabled = false;
         btn.textContent = "⬇ Download HD Poster (1080×1080 JPG)";
       }
-        }
+            }
 
     refreshProfileList();
   </script>
