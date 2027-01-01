@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JB Poster Studio Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;700;800;900&family=Rozha+One&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+      padding: 12px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .topbar h1 { font-size: 19px; color: #fbbf24; }
+    .pill-tag { font-size: 11px; background: #1e293b; color: #38bdf8; padding: 4px 10px; border-radius: 99px; border: 1px solid #334155; }
+
+    .preview-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.65);
+      margin-bottom: 12px;
+      position: relative;
+      background: #1e293b;
+    }
+    #poster {
+      width: 1080px;
+      height: 1080px;
+      transform-origin: top left;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .layout-royal {
+      background: radial-gradient(circle at 50% 35%, #1d4ed8 0%, #0f172a 85%);
+      color: #ffffff;
+      --accent: #fbbf24; --sub: #f1f5f9; --border: #fbbf24; --name-color: #ffffff;
+      --pill-bg: rgba(15, 23, 42, 0.88);
+      --footer-bg: linear-gradient(90deg, rgba(10,18,38,0.95) 0%, rgba(15,23,42,0.82) 100%);
+    }
+    .layout-jayanti {
+      background: linear-gradient(155deg, #fff7ed 0%, #ffffff 50%, #fef3c7 100%);
+      color: #1e1b4b;
+      --accent: #1e3a8a; --sub: #b91c1c; --border: #f59e0b; --name-color: #1e3a8a;
+      --pill-bg: rgba(255, 255, 255, 0.94);
+      --footer-bg: linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(254,243,199,0.92) 100%);
+    }
+    .layout-tricolor {
+      background: linear-gradient(160deg, #ffedd5 0%, #ffffff 48%, #dcfce7 100%);
+      color: #0f172a;
+      --accent: #b91c1c; --sub: #15803d; --border: #f97316; --name-color: #0f172a;
+      --pill-bg: rgba(255, 255, 255, 0.94);
+      --footer-bg: linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(240,253,244,0.92) 100%);
+    }
+    .layout-tribute {
+      background: linear-gradient(180deg, #fffbeb 0%, #fde68a 65%, #d97706 100%);
+      color: #1e1b4b;
+      --accent: #78350f; --sub: #451a03; --border: #b45309; --name-color: #1e1b4b;
+      --pill-bg: rgba(255, 251, 235, 0.95);
+      --footer-bg: linear-gradient(90deg, rgba(255,251,235,0.96) 0%, rgba(254,243,199,0.92) 100%);
+    }
+    .layout-cultural {
+      background: radial-gradient(circle at 50% 30%, #fef08a 0%, #ea580c 58%, #7c2d12 100%);
+      color: #ffffff;
+      --accent: #fef08a; --sub: #fff7ed; --border: #fde047; --name-color: #ffffff;
+      --pill-bg: rgba(124, 45, 18, 0.88);
+      --footer-bg: linear-gradient(90deg, rgba(67,20,7,0.94) 0%, rgba(124,45,18,0.86) 100%);
+    }
+
+    #bgImage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; z-index: 0; }
+    .has-bg #bgImage { opacity: 1; }
+    .bg-scrim {
+      position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.58) 100%);
+    }
+    .has-bg .bg-scrim { opacity: 1; }
+    .has-bg.layout-tricolor .bg-scrim,
+    .has-bg.layout-jayanti .bg-scrim,
+    .has-bg.layout-tribute .bg-scrim {
+      background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0.35) 100%);
+    }
+    .frame-border {
+      position: absolute; inset: 16px; border: 5px solid var(--border); border-radius: 16px;
+      z-index: 2; pointer-events: none; box-shadow: inset 0 0 0 3px rgba(255,255,255,0.22);
+    }
+
+    .party-logo {
+      position: absolute; top: 34px; left: 34px; width: 132px; height: 132px;
+      object-fit: contain; z-index: 10; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35));
+    }
+    .leaders-strip {
+      position: absolute; top: 32px; right: 34px; height: 152px; max-width: 500px;
+      object-fit: contain; border-radius: 14px; z-index: 10; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+    }
+
+    .center-area {
+      position: absolute; top: 205px; left: 48px; right: 48px; bottom: 240px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; z-index: 8; gap: 14px;
+    }
+    .layout-jayanti.has-center-photo .center-area { flex-direction: row; text-align: left; gap: 34px; padding: 0 16px; }
+    .text-stack { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .layout-jayanti.has-center-photo .text-stack { align-items: flex-start; flex: 1; }
+
+    #centerPhotoWrap {
+      display: none; width: 310px; height: 310px; border-radius: 50%; border: 9px solid var(--border);
+      overflow: hidden; box-shadow: 0 14px 32px rgba(0,0,0,0.4); background: #fff; flex-shrink: 0;
+    }
+    .has-center-photo #centerPhotoWrap { display: block; }
+    .layout-jayanti.has-center-photo #centerPhotoWrap { width: 375px; height: 375px; }
+    #centerPhoto { width: 100%; height: 100%; object-fit: cover; }
+
+    .top-line { font-size: 38px; font-weight: 800; color: var(--sub); text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+    .main-title {
+      font-family: 'Rozha One', 'Noto Sans Devanagari', serif;
+      font-size: 92px; line-height: 1.1; color: var(--accent); text-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+    .layout-jayanti.has-center-photo .main-title { font-size: 76px; }
+    .bottom-line {
+      font-size: 42px; font-weight: 800; padding: 10px 34px; border-radius: 999px;
+      background: var(--pill-bg); border: 3px solid var(--border); box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+    }
+
+    .footer-bar {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 215px;
+      background: var(--footer-bg); border-top: 5px solid var(--border);
+      padding: 24px 350px 18px 42px; display: flex; flex-direction: column; justify-content: center; z-index: 9;
+    }
+    .user-name { font-size: 56px; font-weight: 900; line-height: 1.15; color: var(--name-color); }
+    .user-role { font-size: 30px; font-weight: 700; color: var(--sub); margin-top: 4px; }
+    .social-row { margin-top: 10px; font-size: 27px; font-weight: 700; color: var(--accent); }
+    .user-cutout {
+      position: absolute; right: 16px; bottom: 0; height: 415px; width: auto;
+      object-fit: contain; z-index: 12; filter: drop-shadow(-4px 0 14px rgba(0,0,0,0.45));
+    }
+
+    .card {
+      background: #1e293b; padding: 14px; border-radius: 12px;
+      margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-title { font-size: 14px; font-weight: 800; color: #fbbf24; }
+    label { font-size: 12px; color: #94a3b8; display: block; margin-bottom: 4px; }
+    input[type="text"], input[type="file"], select {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155;
+      background: #0f172a; color: #fff; font-size: 14px; font-family: inherit;
+    }
+    .ai-row { display: flex; gap: 8px; }
+    .ai-row input { flex: 1; }
+    .btn {
+      padding: 10px 14px; border: none; border-radius: 8px;
+      font-weight: 800; font-size: 13px; cursor: pointer; font-family: inherit;
+    }
+    .btn-ai { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; white-space: nowrap; }
+    .btn-ai:disabled { opacity: 0.6; }
+    .btn-sec { background: #334155; color: #f8fafc; }
+    .btn-danger { background: #7f1d1d; color: #fecaca; }
+    .btn-download {
+      width: 100%; padding: 14px; border-radius: 10px;
+      background: #22c55e; color: #052e16; font-size: 16px; font-weight: 900;
+    }
+    .layouts-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .l-btn {
+      padding: 8px 4px; border: 2px solid #334155; border-radius: 8px;
+      background: #0f172a; color: #e2e8f0; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .l-btn.active { border-color: #fbbf24; background: #1e3a8a; color: #fff; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .chk-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #e2e8f0; cursor: pointer; }
+    .chk-row input { width: 16px; height: 16px; }
+    .toggle-btn {
+      width: 100%; text-align: left; background: #0f172a; color: #38bdf8;
+      border: 1px dashed #334155; padding: 11px 12px; border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    #customBrandingBox { display: none; flex-direction: column; gap: 10px; padding-top: 6px; }
+    .status { font-size: 12px; color: #38bdf8; min-height: 16px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <h1>JB Poster Studio Pro</h1>
+    <span class="pill-tag">Flux AI • 5 Layouts</span>
+  </div>
+
+  <div class="preview-box" id="previewBox">
+    <div id="poster" class="layout-royal">
+      <img id="bgImage" alt="" />
+      <div class="bg-scrim"></div>
+      <div class="frame-border"></div>
+
+      <img class="party-logo" id="outLogo" src="assets/logo.png" alt="" onerror="this.style.display='none'" />
+      <img class="leaders-strip" id="outLeaders" src="assets/leaders.png" alt="" onerror="this.style.display='none'" />
+
+      <div class="center-area">
+        <div id="centerPhotoWrap"><img id="centerPhoto" alt="" /></div>
+        <div class="text-stack">
+          <div class="top-line" id="outTop">आप सभी को</div>
+          <div class="main-title" id="outMain">नव वर्ष 2027</div>
+          <div class="bottom-line" id="outBottom">की हार्दिक शुभकामनाएं</div>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <div class="user-name" id="outName">जीतेश रतन बंजारे</div>
+        <div class="user-role" id="outRole">कार्यकारिणी सदस्य - जिला कांग्रेस कमेटी भिलाई</div>
+        <div class="social-row" id="outSocial">f • ig • X • WA | jeeteshbanjare7</div>
+      </div>
+
+      <img class="user-cutout" id="outUser" src="assets/user.png" alt="" onerror="this.style.display='none'" />
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✨ 1-Click AI Design (Daily Naya Artwork)</div>
+    <div class="ai-row">
+      <input type="text" id="aiEvent" placeholder="Din ka naam likhein (e.g. Makar Sankranti, Republic Day)" />
+      <button class="btn btn-ai" id="aiBtn" onclick="generateAI()">Generate</button>
+    </div>
+    <label class="chk-row">
+      <input type="checkbox" id="aiWriteText" checked />
+      <span>Hindi wish bhi AI apne-aap likhe</span>
+    </label>
+    <div class="status" id="aiStatus"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎨 Layout aur Text</div>
+    <div class="layouts-grid">
+      <button class="l-btn active" onclick="setLayout('layout-royal', this)">Royal</button>
+      <button class="l-btn" onclick="setLayout('layout-jayanti', this)">Jayanti</button>
+      <button class="l-btn" onclick="setLayout('layout-tricolor', this)">Tricolor</button>
+      <button class="l-btn" onclick="setLayout('layout-tribute', this)">Tribute</button>
+      <button class="l-btn" onclick="setLayout('layout-cultural', this)">Cultural</button>
+    </div>
+
+    <div>
+      <label>Upar ki Line</label>
+      <input type="text" id="inTop" value="आप सभी को" oninput="syncText()" />
+    </div>
+    <div>
+      <label>Main Heading (Event / Jayanti)</label>
+      <input type="text" id="inMain" value="नव वर्ष 2027" oninput="syncText()" />
+    </div>
+    <div>
+      <label>Neeche ki Line</label>
+      <input type="text" id="inBottom" value="की हार्दिक शुभकामनाएं" oninput="syncText()" />
+    </div>
+
+    <div class="row-2">
+      <div>
+        <label>Center Photo (Jayanti/B'day)</label>
+        <input type="file" accept="image/*" onchange="readImg(event, setCenterPhoto)" />
+      </div>
+      <div>
+        <label>Manual Background (Optional)</label>
+        <input type="file" accept="image/*" onchange="readImg(event, setBgImage)" />
+      </div>
+    </div>
+    <div class="row-2">
+      <button class="btn btn-sec" onclick="clearCenterPhoto()">Clear Center Photo</button>
+      <button class="btn btn-sec" onclick="clearBg()">Clear Background</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <button class="toggle-btn" onclick="toggleBranding()">⚙️ Custom Branding / Kisi Aur Ke Naam Se Banayein ▾</button>
+
+    <div id="customBrandingBox">
+      <div>
+        <label>Saved Profile Chunein</label>
+        <div class="ai-row">
+          <select id="profileSelect" onchange="loadSelectedProfile()"></select>
+          <button class="btn btn-sec" onclick="saveCurrentProfile()">Save</button>
+          <button class="btn btn-danger" onclick="deleteSelectedProfile()">Del</button>
+        </div>
+      </div>
+
+      <div>
+        <label>Naam</label>
+        <input type="text" id="inName" value="जीतेश रतन बंजारे" oninput="syncBranding()" />
+      </div>
+      <div>
+        <label>Pad / Designation</label>
+        <input type="text" id="inRole" value="कार्यकारिणी सदस्य - जिला कांग्रेस कमेटी भिलाई" oninput="syncBranding()" />
+      </div>
+      <div>
+        <label>Social Handle / Contact</label>
+        <input type="text" id="inSocial" value="f • ig • X • WA | jeeteshbanjare7" oninput="syncBranding()" />
+      </div>
+
+      <div>
+        <label>Bottom-Right Cutout Photo Badlein</label>
+        <input type="file" accept="image/*" onchange="readImg(event, src => setElSrc('outUser', src))" />
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label>Top-Left Logo Badlein</label>
+          <input type="file" accept="image/*" onchange="readImg(event, src => setElSrc('outLogo', src))" />
+        </div>
+        <div>
+          <label>Top-Right Strip Badlein</label>
+          <input type="file" accept="image/*" onchange="readImg(event, src => setElSrc('outLeaders', src))" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <label class="chk-row"><input type="checkbox" id="chkLogo" checked onchange="toggleEl('outLogo', this.checked)" /><span>Logo Dikhayein</span></label>
+        <label class="chk-row"><input type="checkbox" id="chkLeaders" checked onchange="toggleEl('outLeaders', this.checked)" /><span>Leaders Strip Dikhayein</span></label>
+      </div>
+
+      <button class="btn btn-sec" onclick="resetDefaultBranding()">↺ Default Branding (Jeetesh) Wapas Layein</button>
+    </div>
+  </div>
+
+  <button class="btn btn-download" id="dlBtn" onclick="downloadPoster()">⬇ Download HD Poster (1080×1080 JPG)</button>
+
+  <script>
+    const WORKER_URL = "https://jb-poster-ai.jbpropertiescg.workers.dev";
+
+    const DEFAULT_PROFILE = {
+      name: "जीतेश रतन बंजारे",
+      role: "कार्यकारिणी सदस्य - जिला कांग्रेस कमेटी भिलाई",
+      social: "f • ig • X • WA | jeeteshbanjare7",
+      showLogo: true,
+      showLeaders: true
+    };
+
+    const poster = document.getElementById('poster');
+    const previewBox = document.getElementById('previewBox');
+    let currentLayout = 'layout-royal';
+
+    function fitPoster() {
+      poster.style.transform = `scale(${previewBox.clientWidth / 1080})`;
+    }
+    window.addEventListener('resize', fitPoster);
+    fitPoster();
+
+    function setLayout(cls, btn) {
+      poster.classList.remove(currentLayout);
+      currentLayout = cls;
+      poster.classList.add(cls);
+      document.querySelectorAll('.l-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function syncText() {
+      document.getElementById('outTop').textContent = document.getElementById('inTop').value;
+      document.getElementById('outMain').textContent = document.getElementById('inMain').value;
+      document.getElementById('outBottom').textContent = document.getElementById('inBottom').value;
+    }
+
+    function syncBranding() {
+      document.getElementById('outName').textContent = document.getElementById('inName').value;
+      document.getElementById('outRole').textContent = document.getElementById('inRole').value;
+      document.getElementById('outSocial').textContent = document.getElementById('inSocial').value;
+    }
+
+    function readImg(e, callback) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => callback(ev.target.result);
+      reader.readAsDataURL(file);
+    }
+
+    function setCenterPhoto(src) {
+      document.getElementById('centerPhoto').src = src;
+      poster.classList.add('has-center-photo');
+    }
+    function clearCenterPhoto() {
+      document.getElementById('centerPhoto').src = '';
+      poster.classList.remove('has-center-photo');
+    }
+    function setBgImage(src) {
+      document.getElementById('bgImage').src = src;
+      poster.classList.add('has-bg');
+    }
+    function clearBg() {
+      document.getElementById('bgImage').src = '';
+      poster.classList.remove('has-bg');
+    }
+    function setElSrc(id, src) {
+      const el = document.getElementById(id);
+      el.src = src;
+      el.style.display = 'block';
+    }
+    function toggleEl(id, show) {
+      document.getElementById(id).style.display = show ? 'block' : 'none';
+    }
+
+    function toggleBranding() {
+      const box = document.getElementById('customBrandingBox');
+      box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    async function generateAI() {
+      const event = document.getElementById('aiEvent').value.trim();
+      const status = document.getElementById('aiStatus');
+      const btn = document.getElementById('aiBtn');
+      if (!event) { status.textContent = "Pehle din ya event ka naam likhein."; return; }
+
+      btn.disabled = true;
+      btn.textContent = "Ban raha hai...";
+      status.textContent = "✨ Flux AI naya background aur design bana raha hai (5-10 sec)...";
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            event,
+            layout: currentLayout.replace("layout-", ""),
+            generateText: document.getElementById('aiWriteText').checked
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || "Worker error");
+
+        if (data.image) setBgImage(data.image);
+        if (data.topLine) document.getElementById('inTop').value = data.topLine;
+        if (data.mainTitle) document.getElementById('inMain').value = data.mainTitle;
+        if (data.bottomLine) document.getElementById('inBottom').value = data.bottomLine;
+        syncText();
+        status.textContent = "✅ Naya design ready! Pasand na aaye to dobara Generate dabayein.";
+      } catch (err) {
+        status.textContent = "❌ Error: " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Generate";
+      }
+    }
+
+    function getProfiles() {
+      return JSON.parse(localStorage.getItem('jb_profiles') || '{}');
+    }
+    function refreshProfileList() {
+      const sel = document.getElementById('profileSelect');
+      const profiles = getProfiles();
+      sel.innerHTML = '<option value="__default">Default (जीतेश रतन बंजारे)</option>';
+      Object.keys(profiles).forEach(k => {
+        const opt = document.createElement('option');
+        opt.value = k; opt.textContent = k;
+        sel.appendChild(opt);
+      });
+    }
+    function saveCurrentProfile() {
+      const key = document.getElementById('inName').value.trim();
+      if (!key) return;
+      const profiles = getProfiles();
+      profiles[key] = {
+        name: key,
+        role: document.getElementById('inRole').value,
+        social: document.getElementById('inSocial').value,
+        showLogo: document.getElementById('chkLogo').checked,
+        showLeaders: document.getElementById('chkLeaders').checked
+      };
+      localStorage.setItem('jb_profiles', JSON.stringify(profiles));
+      refreshProfileList();
+      document.getElementById('profileSelect').value = key;
+    }
+    function loadSelectedProfile() {
+      const val = document.getElementById('profileSelect').value;
+      const p = val === '__default' ? DEFAULT_PROFILE : getProfiles()[val];
+      if (!p) return;
+      document.getElementById('inName').value = p.name;
+      document.getElementById('inRole').value = p.role;
+      document.getElementById('inSocial').value = p.social;
+      document.getElementById('chkLogo').checked = p.showLogo;
+      document.getElementById('chkLeaders').checked = p.showLeaders;
+      toggleEl('outLogo', p.showLogo);
+      toggleEl('outLeaders', p.showLeaders);
+      syncBranding();
+    }
+    function deleteSelectedProfile() {
+      const val = document.getElementById('profileSelect').value;
+      if (val === '__default') return;
+      const profiles = getProfiles();
+      delete profiles[val];
+      localStorage.setItem('jb_profiles', JSON.stringify(profiles));
+      refreshProfileList();
+      resetDefaultBranding();
+    }
+    function resetDefaultBranding() {
+      document.getElementById('profileSelect').value = '__default';
+      loadSelectedProfile();
+      setElSrc('outUser', 'assets/user.png');
+      setElSrc('outLogo', 'assets/logo.png');
+      setElSrc('outLeaders', 'assets/leaders.png');
+    }
+
+    async function downloadPoster() {
+      const btn = document.getElementById('dlBtn');
+      const prev = poster.style.transform;
+      btn.textContent = "⏳ HD Poster Ban Raha Hai...";
+      poster.style.transform = 'scale(1)';
+      try {
+        const dataUrl = await htmlToImage.toJpeg(poster, {
+          width: 1080, height: 1080, quality: 0.92, pixelRatio: 1
+        });
+        const a = document.createElement('a');
+        a.download = `JB_Poster_${Date.now()}.jpg`;
+        a.href = dataUrl;
+        a.click();
+      } finally {
+        poster.style.transform = prev;
+        btn.textContent = "⬇ Download HD Poster (1080×1080 JPG)";
+      }
+    }
+
+    refreshProfileList();
+  </script>
+</body>
+</html>
