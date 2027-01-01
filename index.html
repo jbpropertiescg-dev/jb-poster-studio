@@ -445,6 +445,9 @@
         <button type="button" onclick="clearImg('bgImage')">Clear Background</button>
         <button type="button" id="btnTogglePatti" onclick="toggleFooterPatti()">White Patti: OFF</button>
         <button type="button" id="btnToggleAlign" onclick="toggleMatterAlign()">Text: Left</button>
+        <button type="button" onclick="changeTextSize(-0.1)">Text: A-</button>
+        <button type="button" onclick="changeTextSize(0.1)">Text: A+</button>
+        <button type="button" id="btnToggleNamePos" onclick="toggleNamePos()">Naam: Photo Paas</button>
       </div>
     </div>
 
@@ -820,6 +823,48 @@
 
       if (btn) btn.textContent = isMatterCenter ? 'Text: Center' : 'Text: Left';
     }
+        let textScale = 1;
+
+    function changeTextSize(step) {
+      textScale = Math.min(1.8, Math.max(0.6, +(textScale + step).toFixed(2)));
+      ['outTop', 'outMain', 'outBottom'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (!el.dataset.baseSize) {
+          el.dataset.baseSize = parseFloat(getComputedStyle(el).fontSize);
+        }
+        el.style.setProperty('font-size', Math.round(parseFloat(el.dataset.baseSize) * textScale) + 'px', 'important');
+      });
+    }
+
+    let isNameNearPhoto = true;
+
+    function applyNamePos() {
+      const footer = document.querySelector('.poster-footer');
+      const socials = document.querySelector('.poster-footer .socials');
+      const btn = document.getElementById('btnToggleNamePos');
+      if (!footer) return;
+
+      if (isNameNearPhoto) {
+        footer.style.setProperty('text-align', 'right', 'important');
+        footer.style.setProperty('padding-right', '340px', 'important');
+        footer.style.setProperty('padding-left', '24px', 'important');
+        if (socials) socials.style.setProperty('justify-content', 'flex-end', 'important');
+      } else {
+        footer.style.setProperty('text-align', 'left', 'important');
+        footer.style.removeProperty('padding-right');
+        footer.style.removeProperty('padding-left');
+        if (socials) socials.style.removeProperty('justify-content');
+      }
+      if (btn) btn.textContent = isNameNearPhoto ? 'Naam: Photo Paas' : 'Naam: Left';
+    }
+
+    function toggleNamePos() {
+      isNameNearPhoto = !isNameNearPhoto;
+      applyNamePos();
+    }
+
+    applyNamePos();
   </script>
 </body>
 </html>
