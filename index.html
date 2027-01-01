@@ -927,15 +927,6 @@
           img.style.setProperty('object-position', 'top center', 'important');
         });
       }
-
-      // 2. User Cutout Photo: Neeche smooth transparent fade + soft shadow
-      const userPhoto = document.querySelector('#outUser, #outPhoto, #outCutout, #poster .user-photo, #poster .cutout, #poster img[id*="User"], #poster img[id*="Photo"], #poster img[id*="Cutout"]');
-      if (userPhoto) {
-        userPhoto.style.setProperty('-webkit-mask-image', 'linear-gradient(to bottom, #000 84%, transparent 100%)', 'important');
-        userPhoto.style.setProperty('mask-image', 'linear-gradient(to bottom, #000 84%, transparent 100%)', 'important');
-        userPhoto.style.setProperty('filter', 'drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55))', 'important');
-      }
-
       // 3. Footer spacing tight rakhna
       const footer = document.querySelector('.poster-footer');
       if (footer) {
