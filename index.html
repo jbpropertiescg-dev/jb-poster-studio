@@ -751,19 +751,40 @@
     }
 
     applyProfileToUI(readDefaultProfile());
-        function toggleFooterPatti() {
-      const poster = document.getElementById('poster');
+            let isWhitePatti = false;
+
+    function applyFooterPatti() {
+      const footer = document.querySelector('.poster-footer');
+      const nameEl = document.getElementById('outName');
+      const roleEl = document.getElementById('outRole');
+      const handleEl = document.getElementById('outHandle');
       const btn = document.getElementById('btnTogglePatti');
-      const isWhite = poster.classList.toggle('white-patti');
-      btn.textContent = isWhite ? 'White Patti: ON' : 'White Patti: OFF';
-        }
-        (function initFooterPatti() {
-      let el = document.getElementById('outName');
-      while (el && el.parentElement && el.parentElement.id !== 'poster') {
-        el = el.parentElement;
+      if (!footer) return;
+
+      if (isWhitePatti) {
+        footer.style.setProperty('background', '#ffffff', 'important');
+        footer.style.setProperty('padding-top', '14px', 'important');
+        if (nameEl) { nameEl.style.setProperty('color', '#111827', 'important'); nameEl.style.setProperty('text-shadow', 'none', 'important'); }
+        if (roleEl) { roleEl.style.setProperty('color', '#374151', 'important'); roleEl.style.setProperty('text-shadow', 'none', 'important'); }
+        if (handleEl) { handleEl.style.setProperty('color', '#111827', 'important'); handleEl.style.setProperty('text-shadow', 'none', 'important'); }
+      } else {
+        footer.style.setProperty('background', 'linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.65) 70%, rgba(0,0,0,0) 100%)', 'important');
+        footer.style.setProperty('border-top', 'none', 'important');
+        footer.style.setProperty('box-shadow', 'none', 'important');
+        footer.style.setProperty('padding-top', '28px', 'important');
+        if (nameEl) { nameEl.style.setProperty('color', '#facc15', 'important'); nameEl.style.setProperty('text-shadow', '0 2px 6px rgba(0,0,0,0.85)', 'important'); }
+        if (roleEl) { roleEl.style.setProperty('color', '#f8fafc', 'important'); roleEl.style.setProperty('text-shadow', '0 2px 6px rgba(0,0,0,0.85)', 'important'); }
+        if (handleEl) { handleEl.style.setProperty('color', '#f8fafc', 'important'); handleEl.style.setProperty('text-shadow', '0 2px 6px rgba(0,0,0,0.85)', 'important'); }
       }
-      if (el) el.classList.add('jb-footer-bar');
-    })();
+      if (btn) btn.textContent = isWhitePatti ? 'White Patti: ON' : 'White Patti: OFF';
+    }
+
+    function toggleFooterPatti() {
+      isWhitePatti = !isWhitePatti;
+      applyFooterPatti();
+    }
+
+    applyFooterPatti();
   </script>
 </body>
 </html>
