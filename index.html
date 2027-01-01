@@ -336,6 +336,30 @@
     #poster.white-patti #outName {
       color: #111827 !important;
                                           }
+              #poster .jb-footer-bar {
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.90) 0%, rgba(0, 0, 0, 0.62) 68%, rgba(0, 0, 0, 0) 100%) !important;
+      border-top: none !important;
+      box-shadow: none !important;
+      padding-top: 28px !important;
+    }
+    #poster .jb-footer-bar * {
+      color: #f8fafc !important;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+    }
+    #poster .jb-footer-bar #outName {
+      color: #facc15 !important;
+    }
+    #poster.white-patti .jb-footer-bar {
+      background: #ffffff !important;
+      padding-top: 14px !important;
+    }
+    #poster.white-patti .jb-footer-bar * {
+      color: #111827 !important;
+      text-shadow: none !important;
+    }
+    #poster.white-patti .jb-footer-bar #outName {
+      color: #111827 !important;
+      }
   </style>
 </head>
 <body>
@@ -733,6 +757,13 @@
       const isWhite = poster.classList.toggle('white-patti');
       btn.textContent = isWhite ? 'White Patti: ON' : 'White Patti: OFF';
         }
+        (function initFooterPatti() {
+      let el = document.getElementById('outName');
+      while (el && el.parentElement && el.parentElement.id !== 'poster') {
+        el = el.parentElement;
+      }
+      if (el) el.classList.add('jb-footer-bar');
+    })();
   </script>
 </body>
 </html>
