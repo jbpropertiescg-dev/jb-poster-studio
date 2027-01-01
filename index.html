@@ -994,6 +994,56 @@
         el.style.setProperty('display', 'none', 'important');
       });
     })();
+        (function addFooterStyleControls() {
+      const dlBtn = document.querySelector('button[onclick*="download"], #btnDownload, .download-btn');
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.style.cssText = 'margin-top:10px;padding:12px;border-radius:12px;background:#0f172a;border:1px solid #334155;';
+      card.innerHTML = `
+        <div style="font-size:13px;font-weight:700;color:#e2e8f0;margin-bottom:8px;">✍️ Naam, Pad & Handle — Font aur Color</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="footerFontSelect" style="flex:1;min-width:130px;padding:8px;border-radius:8px;background:#1e293b;color:#f8fafc;border:1px solid #475569;">
+            <option value="">Default Font</option>
+            <option value="'Noto Sans Devanagari', sans-serif">Modern Clean</option>
+            <option value="'Noto Serif Devanagari', Georgia, serif">Royal Serif</option>
+            <option value="'Tiro Devanagari Hindi', serif">Classic Hindi</option>
+            <option value="'Poppins', sans-serif">Bold Geometric</option>
+          </select>
+          <label style="font-size:12px;color:#cbd5e1;display:flex;align-items:center;gap:4px;">Naam <input type="color" id="colName" value="#facc15" style="width:32px;height:32px;border:none;background:none;cursor:pointer;"></label>
+          <label style="font-size:12px;color:#cbd5e1;display:flex;align-items:center;gap:4px;">Pad <input type="color" id="colRole" value="#f8fafc" style="width:32px;height:32px;border:none;background:none;cursor:pointer;"></label>
+          <label style="font-size:12px;color:#cbd5e1;display:flex;align-items:center;gap:4px;">Handle <input type="color" id="colHandle" value="#f8fafc" style="width:32px;height:32px;border:none;background:none;cursor:pointer;"></label>
+        </div>
+      `;
+
+      if (dlBtn && dlBtn.parentNode) {
+        dlBtn.parentNode.insertBefore(card, dlBtn);
+      } else {
+        document.body.appendChild(card);
+      }
+
+      const nameEl = document.getElementById('outName');
+      const roleEl = document.getElementById('outRole');
+      const handleEl = document.getElementById('outHandle');
+
+      document.getElementById('footerFontSelect').addEventListener('change', function () {
+        const f = this.value;
+        [nameEl, roleEl, handleEl].forEach(el => {
+          if (!el) return;
+          if (f) el.style.setProperty('font-family', f, 'important');
+          else el.style.removeProperty('font-family');
+        });
+      });
+
+      document.getElementById('colName').addEventListener('input', function () {
+        if (nameEl) nameEl.style.setProperty('color', this.value, 'important');
+      });
+      document.getElementById('colRole').addEventListener('input', function () {
+        if (roleEl) roleEl.style.setProperty('color', this.value, 'important');
+      });
+      document.getElementById('colHandle').addEventListener('input', function () {
+        if (handleEl) handleEl.style.setProperty('color', this.value, 'important');
+      });
+    })();
   </script>
 </body>
 </html>
