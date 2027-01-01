@@ -871,6 +871,14 @@
     }
 
     applyNamePos();
+        (function cleanOutBottom() {
+      const b = document.getElementById('outBottom');
+      if (!b) return;
+      b.style.setProperty('background', 'transparent', 'important');
+      b.style.setProperty('border', 'none', 'important');
+      b.style.setProperty('box-shadow', 'none', 'important');
+      b.style.setProperty('padding', '0', 'important');
+    })();
   </script>
 </body>
 </html>
